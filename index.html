@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Строевая подготовка | ОБЖ 9 класс</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #f3f4f6;
+            --text: #1f2937;
+            --card-bg: #ffffff;
+            --touch-target: 44px;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 1rem;
+            margin: 0 auto;
+        }
+
+        /* Header & Progress */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 1rem;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            margin: 1rem 0;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: white;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .questions-counter {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin: 1.2rem 0 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+        }
+
+        .card ul, .card ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .card strong {
+            color: var(--secondary);
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background-color: #6b7280;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        /* Tasks */
+        .task-card {
+            margin-bottom: 1.5rem;
+        }
+
+        .task-question {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option {
+            background-color: var(--bg);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: var(--touch-target);
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background-color: #e5e7eb;
+        }
+
+        .option.selected {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .option.correct {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .option.incorrect {
+            background-color: var(--error);
+            color: white;
+        }
+
+        .input-answer {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #d1d5db;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            min-height: var(--touch-target);
+        }
+
+        .matching-mobile, .ordering-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .match-row, .ordering-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+            background-color: var(--bg);
+            border-radius: var(--border-radius);
+            min-height: var(--touch-target);
+        }
+
+        .match-select, .ordering-handle {
+            padding: 0.8rem;
+            border: 2px solid #d1d5db;
+            border-radius: var(--border-radius);
+            background-color: white;
+            font-size: 1rem;
+            min-height: var(--touch-target);
+        }
+
+        .ordering-handle {
+            display: flex;
+            align-items: center;
+            cursor: move;
+        }
+
+        .ordering-handle::before {
+            content: "≡";
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .true-false-container {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .true-false-btn {
+            flex: 1;
+        }
+
+        /* Results */
+        .results-container {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0%, #e5e7eb 0%);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        .score-value {
+            position: relative;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .type-stats-title {
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            text-align: left;
+        }
+
+        .type-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .type-bar {
+            width: 60%;
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .type-bar-fill {
+            height: 100%;
+            background-color: var(--primary);
+            transition: width 0.5s ease;
+        }
+
+        /* Mobile optimizations */
+        @media (min-width: 769px) {
+            .container {
+                max-width: 800px;
+                padding: 2rem;
+            }
+            
+            .matching-mobile .match-row {
+                display: grid;
+                grid-template-columns: 1fr 1.5fr;
+                gap: 1rem;
+            }
+            
+            .true-false-container {
+                justify-content: center;
+            }
+            
+            .true-false-btn {
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 1rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .score-circle {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .score-circle::before {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .score-value {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Hidden elements */
+        .hidden {
+            display: none;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .feedback.incorrect {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Progress -->
+        <header class="header">
+            <h1 id="title">Строевая подготовка</h1>
+            <p id="subtitle">ОБЖ 9 класс</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="questions-counter" id="questionsCounter">Вопросов: 0 из 0</div>
+        </header>
+
+        <!-- Theory Section -->
+        <section id="theorySection" class="card">
+            <div id="theory">
+                <h2>Что такое строевая подготовка и для чего она нужна?</h2>
+                <p><strong>Строевая подготовка</strong> — это предмет обучения военнослужащих, целью которого является выработка у них строевой выправки, подтянутого внешнего вида, умения быстро и четко выполнять строевые приемы, а также одиночных действий в составе подразделения.</p>
+                
+                <h3>Основные понятия:</h3>
+                <ul>
+                    <li><strong>Строй</strong> — установленное правилами размещение военнослужащих, подразделений и частей для их совместных действий.</li>
+                    <li><strong>Шеренга</strong> — строй, в котором военнослужащие размещены один возле другого на одной линии.</li>
+                    <li><strong>Колонна</strong> — строй, в котором военнослужащие расположены в затылок друг другу.</li>
+                </ul>
+                
+                <h3>Значение строевой подготовки:</h3>
+                <ul>
+                    <li><strong>Влияет на все стороны жизни войск:</strong> Организованность, слаженность и порядок.</li>
+                    <li><strong>Закаляет волю и дисциплину:</strong> Выполнение команд требует собранности, самообладания и беспрекословного подчинения.</li>
+                    <li><strong>Развивает физические качества:</strong> Совершенствует умение владеть своим телом (координация, осанка, выносливость).</li>
+                    <li><strong>Воспитывает морально-боевые качества:</strong> Развивает внимательность, исполнительность, чувство коллективизма и товарищеской взаимовыручки.</li>
+                    <li><strong>Обеспечивает слаженность в бою:</strong> Без правильно поставленного строевого обучения трудно добиться четких и согласованных действий военнослужащих в современном бою.</li>
+                </ul>
+                
+                <h2>Как организованы занятия по строевой подготовке?</h2>
+                <ul>
+                    <li><strong>Место проведения:</strong> Строевой плац или специально размеченная площадка.</li>
+                    <li><strong>Состав обучаемых:</strong> Занятия могут проводиться в составе роты (все взводы вместе) или взвода (в учебных заведениях).</li>
+                    <li><strong>Время:</strong> Одно учебное занятие, например, 1 академический час (45 минут).</li>
+                    <li><strong>Тема нашего занятия:</strong> «Строевые приемы и движение без оружия».</li>
+                </ul>
+                
+                <h2>Структура (план) занятия</h2>
+                <p>Каждое занятие состоит из трех обязательных частей:</p>
+                <ol>
+                    <li><strong>Вводная часть (5-7 минут)</strong> - построение, проверка внешнего вида, объявление темы и целей занятия, повторение ранее изученных приемов.</li>
+                    <li><strong>Основная часть (30-35 минут)</strong> - ознакомление, разучивание и тренировка новых приемов.</li>
+                    <li><strong>Заключительная часть (3-5 минут)</strong> - построение, разбор занятия, объявление оценок и дальнейших планов.</li>
+                </ol>
+                
+                <h2>Методика обучения строевым приемам (на примере «Строевого шага»)</h2>
+                <p><strong>Движение строевым шагом</strong> — один из основных элементов строевой подготовки.</p>
+                
+                <h3>Где применяется:</h3>
+                <ul>
+                    <li>При прохождении подразделений торжественным маршем.</li>
+                    <li>При выполнении воинского приветствия в движении.</li>
+                    <li>При подходе к начальнику и отходе от него.</li>
+                    <li>При выходе из строя и возвращении в строй.</li>
+                    <li>На строевых занятиях.</li>
+                </ul>
+                
+                <h3>Порядок обучения:</h3>
+                <ol>
+                    <li><strong>Ознакомление:</strong> Преподаватель показывает выполнение строевого шага в целом и по элементам.</li>
+                    <li><strong>Разучивание:</strong> Выполнение приема по элементам под командой преподавателя.</li>
+                    <li><strong>Тренеровка:</strong> Отработка приема в нормальном темпе, в целом виде.</li>
+                </ol>
+                
+                <h2>Практическое задание для учащихся</h2>
+                <ol>
+                    <li><strong>Самостоятельно:</strong> Отработать перед зеркалом положение «Смирно» (строевая стойка).</li>
+                    <li><strong>В паре:</strong> Потренировать повороты на месте («Напра-ВО!», «Нале-ВО!», «Кру-ГОМ!») с взаимной проверкой.</li>
+                    <li><strong>В составе класса:</strong> По команде преподавателя выполнить движение строевым шагом на 20-30 метров.</li>
+                </ol>
+                
+                <h2>Итоги и выводы:</h2>
+                <ol>
+                    <li>Строевая подготовка — это не просто «хождение по плацу», а важнейший элемент военного обучения, формирующий дисциплину, собранность и физическую форму.</li>
+                    <li>Умение четко выполнять строевые приемы является показателем уровня организованности и слаженности любого коллектива.</li>
+                    <li>Навыки, полученные на занятиях по строевой подготовке (внимание, координация, исполнительность), полезны не только в армии, но и в повседневной жизни.</li>
+                </ol>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="backToTheory">Назад</button>
+                <button class="btn" id="startTasks">Начать задания</button>
+            </div>
+        </section>
+
+        <!-- Tasks Section -->
+        <section id="tasksSection" class="card hidden">
+            <h2>Проверка знаний</h2>
+            <div id="tasksContainer"></div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="backToTheoryFromTasks">К теории</button>
+                <button class="btn btn-success" id="checkAnswers">Проверить ответы</button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="card hidden">
+            <div class="results-container">
+                <h2>Результаты тестирования</h2>
+                <div class="score-circle">
+                    <div class="score-value" id="scoreValue">0%</div>
+                </div>
+                <h3 id="gradeTitle">Оценка</h3>
+                <p id="gradeComment">Комментарий</p>
+                <p id="scoreDetails">0/0 заданий · 0/0 баллов</p>
+                
+                <div id="typeStatistics"></div>
+                
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" id="restartLesson">Пройти заново</button>
+                    <button class="btn" id="reviewTheory">Повторить теорию</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        'use strict';
+
+        // Данные урока
+        const lessonData = {
+            title: "Строевая подготовка",
+            subtitle: "ОБЖ 9 класс",
+            theory: document.getElementById('theory').innerHTML,
+            tasksBank: [
+                // Одиночный выбор
+                {
+                    type: "single",
+                    question: "Что такое строевая подготовка?",
+                    options: [
+                        "Физическая тренировка военнослужащих",
+                        "Предмет обучения, вырабатывающий строевую выправку и умение выполнять строевые приемы",
+                        "Спортивная дисциплина в военных училищах",
+                        "Метод психологической подготовки солдат"
+                    ],
+                    correct: 1,
+                    points: 10
+                },
+                {
+                    type: "single",
+                    question: "Как называется строй, в котором военнослужащие размещены один возле другого на одной линии?",
+                    options: [
+                        "Колонна",
+                        "Шеренга",
+                        "Цепь",
+                        "Фронт"
+                    ],
+                    correct: 1,
+                    points: 10
+                },
+                {
+                    type: "single",
+                    question: "Какая часть занятия по строевой подготовке самая продолжительная?",
+                    options: [
+                        "Вводная",
+                        "Основная",
+                        "Заключительная",
+                        "Все части одинаковы по времени"
+                    ],
+                    correct: 1,
+                    points: 10
+                },
+                {
+                    type: "single",
+                    question: "На какую высоту выносится нога при движении строевым шагом?",
+                    options: [
+                        "5-10 см",
+                        "15-20 см",
+                        "25-30 см",
+                        "35-40 см"
+                    ],
+                    correct: 1,
+                    points: 10
+                },
+                
+                // Множественный выбор
+                {
+                    type: "multiple",
+                    question: "Какие качества развивает строевая подготовка?",
+                    options: [
+                        "Координацию движений",
+                        "Внимательность",
+                        "Музыкальный слух",
+                        "Исполнительность",
+                        "Художественные способности"
+                    ],
+                    correct: [0, 1, 3],
+                    points: 15
+                },
+                {
+                    type: "multiple",
+                    question: "В каких ситуациях применяется движение строевым шагом?",
+                    options: [
+                        "При прохождении торжественным маршем",
+                        "Во время приема пищи",
+                        "При выполнении воинского приветствия",
+                        "На строевых занятиях",
+                        "Во время сна"
+                    ],
+                    correct: [0, 2, 3],
+                    points: 15
+                },
+                {
+                    type: "multiple",
+                    question: "Что включает в себя вводная часть занятия по строевой подготовке?",
+                    options: [
+                        "Изучение новых приемов",
+                        "Проверку внешнего вида",
+                        "Объявление темы и целей",
+                        "Тренировку ранее изученных приемов",
+                        "Разбор занятия"
+                    ],
+                    correct: [1, 2, 3],
+                    points: 15
+                },
+                
+                // Ввод текста
+                {
+                    type: "input",
+                    question: "Как называется строй, в котором военнослужащие расположены в затылок друг другу?",
+                    correct: ["колонна"],
+                    points: 10
+                },
+                {
+                    type: "input",
+                    question: "Сколько частей включает каждое занятие по строевой подготовке?",
+                    correct: ["три", "3"],
+                    points: 10
+                },
+                {
+                    type: "input",
+                    question: "Какой командой начинается движение строевым шагом?",
+                    correct: ["строевым шагом марш", "строевым шагом - марш"],
+                    points: 10
+                },
+                
+                // Сопоставление
+                {
+                    type: "matching-mobile",
+                    question: "Соотнесите элементы строевой подготовки с их описанием:",
+                    left: ["Строй", "Шеренга", "Колонна"],
+                    right: [
+                        "Размещение военнослужащих в затылок друг другу",
+                        "Установленное правилами размещение военнослужащих",
+                        "Размещение военнослужащих на одной линии"
+                    ],
+                    correct: [1, 2, 0],
+                    points: 20
+                },
+                {
+                    type: "matching-mobile",
+                    question: "Соотнесите части занятия с их содержанием:",
+                    left: ["Вводная", "Основная", "Заключительная"],
+                    right: [
+                        "Изучение и тренировка новых приемов",
+                        "Разбор занятия, объявление оценок",
+                        "Проверка внешнего вида, объявление темы"
+                    ],
+                    correct: [2, 0, 1],
+                    points: 20
+                },
+                
+                // Верно/неверно
+                {
+                    type: "true_false",
+                    question: "Строевая подготовка влияет только на физическую форму военнослужащих.",
+                    correct: false,
+                    points: 5
+                },
+                {
+                    type: "true_false",
+                    question: "Без строевой подготовки трудно добиться четких действий в современном бою.",
+                    correct: true,
+                    points: 5
+                },
+                {
+                    type: "true_false",
+                    question: "Занятия по строевой подготовке всегда проводятся только в составе роты.",
+                    correct: false,
+                    points: 5
+                },
+                
+                // Упорядочивание
+                {
+                    type: "ordering-mobile",
+                    question: "Расставьте этапы обучения строевым приемам в правильном порядке:",
+                    items: ["Тренировка", "Ознакомление", "Разучивание"],
+                    correctOrder: [1, 2, 0],
+                    points: 15
+                },
+                {
+                    type: "ordering-mobile",
+                    question: "Расставьте части строевого занятия в правильном порядке:",
+                    items: ["Заключительная", "Основная", "Вводная"],
+                    correctOrder: [2, 1, 0],
+                    points: 15
+                }
+            ]
+        };
+
+        // Глобальные переменные
+        let currentTasks = [];
+        let currentTaskIndex = 0;
+        let userAnswers = [];
+        let questionsCount = 0;
+
+        // Элементы DOM
+        const theorySection = document.getElementById('theorySection');
+        const tasksSection = document.getElementById('tasksSection');
+        const resultsSection = document.getElementById('resultsSection');
+        const tasksContainer = document.getElementById('tasksContainer');
+        const progressBar = document.getElementById('progressBar');
+        const questionsCounter = document.getElementById('questionsCounter');
+
+        // Инициализация урока
+        function initializeLesson() {
+            // Автоматический подбор 8-10 случайных заданий
+            currentTasks = selectRandomTasks();
+            questionsCount = currentTasks.length;
+            userAnswers = new Array(questionsCount).fill(null);
+            
+            // Показываем информацию о количестве вопросов
+            updateQuestionsCounter();
+            
+            // Обновляем прогресс-бар
+            updateProgress(0);
+            
+            // Показываем теорию сначала
+            showSection('theory');
+        }
+
+        // Функции для автоматического подбора вопросов
+        function selectRandomTasks() {
+            const targetCount = getRandomCount(8, 10);
+            const selectedTasks = [];
+            
+            // 1. Группируем задания по типам для равномерного распределения
+            const tasksByType = groupTasksByType(lessonData.tasksBank);
+            
+            // 2. Вычисляем, сколько заданий каждого типа нужно выбрать
+            const typeDistribution = calculateTypeDistribution(targetCount, tasksByType);
+            
+            // 3. Выбираем задания каждого типа случайным образом
+            Object.keys(typeDistribution).forEach(type => {
+                const needed = typeDistribution[type];
+                const available = tasksByType[type] || [];
+                
+                if (available.length > 0) {
+                    const shuffled = [...available].sort(() => Math.random() - 0.5);
+                    const selected = shuffled.slice(0, needed);
+                    selectedTasks.push(...selected);
+                }
+            });
+            
+            // 4. Если не набрали нужное количество, добавляем случайные из оставшихся
+            if (selectedTasks.length < targetCount) {
+                const remainingTasks = lessonData.tasksBank.filter(task =>
+                    !selectedTasks.includes(task)
+                );
+                const additionalNeeded = targetCount - selectedTasks.length;
+                const additional = getRandomTasks(remainingTasks, additionalNeeded);
+                selectedTasks.push(...additional);
+            }
+            
+            // 5. Перемешиваем финальный список
+            return shuffleArray(selectedTasks).slice(0, targetCount);
+        }
+
+        function getRandomCount(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function groupTasksByType(tasks) {
+            return tasks.reduce((groups, task) => {
+                const type = task.type;
+                if (!groups[type]) groups[type] = [];
+                groups[type].push(task);
+                return groups;
+            }, {});
+        }
+
+        function calculateTypeDistribution(totalCount, tasksByType) {
+            const types = Object.keys(tasksByType);
+            const distribution = {};
+            
+            // Базовое распределение - минимум по одному каждого типа
+            types.forEach(type => {
+                distribution[type] = 1;
+            });
+            
+            const remainingSlots = totalCount - types.length;
+            
+            if (remainingSlots > 0) {
+                // Распределяем оставшиеся слоты пропорционально доступным заданиям
+                let assigned = 0;
+                while (assigned < remainingSlots) {
+                    // Выбираем тип с наибольшим количеством доступных заданий
+                    let maxAvailableType = null;
+                    let maxAvailableCount = 0;
+                    
+                    types.forEach(type => {
+                        const available = tasksByType[type].length;
+                        const currentlyAssigned = distribution[type];
+                        const canAssignMore = currentlyAssigned < available;
+                        
+                        if (canAssignMore && available > maxAvailableCount) {
+                            maxAvailableType = type;
+                            maxAvailableCount = available;
+                        }
+                    });
+                    
+                    if (maxAvailableType) {
+                        distribution[maxAvailableType]++;
+                        assigned++;
+                    } else {
+                        break; // Не можем назначить больше
+                    }
+                }
+            }
+            
+            return distribution;
+        }
+
+        function getRandomTasks(tasks, count) {
+            const shuffled = [...tasks].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, count);
+        }
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function updateQuestionsCounter() {
+            questionsCounter.textContent = `Вопросов: ${questionsCount} из ${lessonData.tasksBank.length}`;
+        }
+
+        // Функции отображения
+        function showSection(section) {
+            theorySection.classList.add('hidden');
+            tasksSection.classList.add('hidden');
+            resultsSection.classList.add('hidden');
+            
+            if (section === 'theory') {
+                theorySection.classList.remove('hidden');
+            } else if (section === 'tasks') {
+                tasksSection.classList.remove('hidden');
+                renderTasks();
+            } else if (section === 'results') {
+                resultsSection.classList.remove('hidden');
+                evaluateResults();
+            }
+        }
+
+        function updateProgress(progress) {
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function renderTasks() {
+            tasksContainer.innerHTML = '';
+            
+            currentTasks.forEach((task, index) => {
+                const taskElement = document.createElement('div');
+                taskElement.className = 'task-card';
+                taskElement.innerHTML = `
+                    <div class="task-question">${index + 1}. ${task.question}</div>
+                    ${renderTaskContent(task, index)}
+                `;
+                tasksContainer.appendChild(taskElement);
+            });
+            
+            // Инициализируем мобильные оптимизации
+            initializeMobileOptimizations();
+        }
+
+        function renderTaskContent(task, taskIndex) {
+            switch(task.type) {
+                case 'single':
+                    return `
+                        <div class="options-container">
+                            ${task.options.map((option, index) => `
+                                <div class="option" data-task-index="${taskIndex}" data-option-index="${index}">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    
+                case 'multiple':
+                    return `
+                        <div class="options-container">
+                            ${task.options.map((option, index) => `
+                                <div class="option" data-task-index="${taskIndex}" data-option-index="${index}">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    
+                case 'input':
+                    return `
+                        <input type="text" class="input-answer" data-task-index="${taskIndex}" placeholder="Введите ваш ответ">
+                    `;
+                    
+                case 'matching-mobile':
+                    return `
+                        <div class="matching-mobile">
+                            ${task.left.map((leftItem, index) => `
+                                <div class="match-row">
+                                    <div class="match-item">${leftItem}</div>
+                                    <select class="match-select" data-task-index="${taskIndex}" data-match-index="${index}">
+                                        <option value="">Выберите соответствие</option>
+                                        ${task.right.map((rightItem, rightIndex) => `
+                                            <option value="${rightIndex}">${rightItem}</option>
+                                        `).join('')}
+                                    </select>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    
+                case 'true_false':
+                    return `
+                        <div class="true-false-container">
+                            <button class="btn true-false-btn" data-task-index="${taskIndex}" data-answer="true">Верно</button>
+                            <button class="btn true-false-btn" data-task-index="${taskIndex}" data-answer="false">Неверно</button>
+                        </div>
+                    `;
+                    
+                case 'ordering-mobile':
+                    return `
+                        <div class="ordering-mobile" data-task-index="${taskIndex}">
+                            ${task.items.map((item, index) => `
+                                <div class="ordering-item" data-item-index="${index}">
+                                    <div class="ordering-handle">${item}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    
+                default:
+                    return '<p>Тип задания не поддерживается</p>';
+            }
+        }
+
+        function initializeMobileOptimizations() {
+            // Обработка одиночного выбора
+            document.querySelectorAll('.option[data-task-index]').forEach(option => {
+                option.addEventListener('click', function() {
+                    const taskIndex = parseInt(this.getAttribute('data-task-index'));
+                    const optionIndex = parseInt(this.getAttribute('data-option-index'));
+                    const task = currentTasks[taskIndex];
+                    
+                    if (task.type === 'single') {
+                        // Снимаем выделение с других вариантов
+                        document.querySelectorAll(`.option[data-task-index="${taskIndex}"]`).forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        
+                        // Выделяем выбранный вариант
+                        this.classList.add('selected');
+                        userAnswers[taskIndex] = [optionIndex];
+                    } else if (task.type === 'multiple') {
+                        // Переключаем выделение для множественного выбора
+                        this.classList.toggle('selected');
+                        
+                        // Сохраняем выбранные варианты
+                        const selectedOptions = [];
+                        document.querySelectorAll(`.option[data-task-index="${taskIndex}"].selected`).forEach(opt => {
+                            selectedOptions.push(parseInt(opt.getAttribute('data-option-index')));
+                        });
+                        
+                        userAnswers[taskIndex] = selectedOptions;
+                    }
+                });
+            });
+            
+            // Обработка ввода текста
+            document.querySelectorAll('.input-answer').forEach(input => {
+                input.addEventListener('input', function() {
+                    const taskIndex = parseInt(this.getAttribute('data-task-index'));
+                    userAnswers[taskIndex] = this.value.trim().toLowerCase();
+                });
+            });
+            
+            // Обработка сопоставления
+            document.querySelectorAll('.match-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    const taskIndex = parseInt(this.getAttribute('data-task-index'));
+                    const matchIndex = parseInt(this.getAttribute('data-match-index'));
+                    
+                    if (!userAnswers[taskIndex]) {
+                        userAnswers[taskIndex] = [];
+                    }
+                    
+                    userAnswers[taskIndex][matchIndex] = this.value ? parseInt(this.value) : null;
+                });
+            });
+            
+            // Обработка верно/неверно
+            document.querySelectorAll('.true-false-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const taskIndex = parseInt(this.getAttribute('data-task-index'));
+                    const answer = this.getAttribute('data-answer') === 'true';
+                    
+                    // Снимаем выделение с других кнопок
+                    document.querySelectorAll(`.true-false-btn[data-task-index="${taskIndex}"]`).forEach(btn => {
+                        btn.classList.remove('selected');
+                    });
+                    
+                    // Выделяем выбранную кнопку
+                    this.classList.add('selected');
+                    userAnswers[taskIndex] = answer;
+                });
+            });
+            
+            // Обработка упорядочивания (упрощенная версия для мобильных)
+            document.querySelectorAll('.ordering-mobile').forEach(container => {
+                const taskIndex = parseInt(container.getAttribute('data-task-index'));
+                const items = container.querySelectorAll('.ordering-item');
+                
+                // Сохраняем начальный порядок
+                userAnswers[taskIndex] = Array.from(items).map(item => 
+                    parseInt(item.getAttribute('data-item-index'))
+                );
+                
+                // Добавляем возможность перетаскивания для десктопов
+                if (window.innerWidth > 768) {
+                    let draggedItem = null;
+                    
+                    items.forEach(item => {
+                        item.setAttribute('draggable', true);
+                        
+                        item.addEventListener('dragstart', function() {
+                            draggedItem = this;
+                            setTimeout(() => this.style.opacity = '0.5', 0);
+                        });
+                        
+                        item.addEventListener('dragend', function() {
+                            setTimeout(() => this.style.opacity = '1', 0);
+                            draggedItem = null;
+                            
+                            // Сохраняем новый порядок
+                            userAnswers[taskIndex] = Array.from(container.querySelectorAll('.ordering-item')).map(item => 
+                                parseInt(item.getAttribute('data-item-index'))
+                            );
+                        });
+                        
+                        item.addEventListener('dragover', function(e) {
+                            e.preventDefault();
+                        });
+                        
+                        item.addEventListener('drop', function(e) {
+                            e.preventDefault();
+                            if (draggedItem !== this) {
+                                container.insertBefore(draggedItem, this.nextSibling);
+                            }
+                        });
+                    });
+                }
+            });
+        }
+
+        // Проверка ответов и оценка
+        function checkTaskAnswer(task, taskIndex) {
+            const userAnswer = userAnswers[taskIndex];
+            
+            if (userAnswer === null || userAnswer === undefined) {
+                return false;
+            }
+            
+            switch(task.type) {
+                case 'single':
+                    return userAnswer.length === 1 && userAnswer[0] === task.correct;
+                    
+                case 'multiple':
+                    if (!Array.isArray(userAnswer) || userAnswer.length !== task.correct.length) {
+                        return false;
+                    }
+                    
+                    const sortedUser = [...userAnswer].sort();
+                    const sortedCorrect = [...task.correct].sort();
+                    
+                    return sortedUser.every((val, index) => val === sortedCorrect[index]);
+                    
+                case 'input':
+                    return task.correct.some(correctAnswer => 
+                        userAnswer.toLowerCase() === correctAnswer.toLowerCase()
+                    );
+                    
+                case 'matching-mobile':
+                    if (!Array.isArray(userAnswer) || userAnswer.length !== task.correct.length) {
+                        return false;
+                    }
+                    
+                    return userAnswer.every((val, index) => val === task.correct[index]);
+                    
+                case 'true_false':
+                    return userAnswer === task.correct;
+                    
+                case 'ordering-mobile':
+                    if (!Array.isArray(userAnswer) || userAnswer.length !== task.correctOrder.length) {
+                        return false;
+                    }
+                    
+                    return userAnswer.every((val, index) => val === task.correctOrder[index]);
+                    
+                default:
+                    return false;
+            }
+        }
+
+        function evaluateResults() {
+            let totalScore = 0;
+            let maxPossibleScore = 0;
+            let correctAnswers = 0;
+            
+            currentTasks.forEach((task, index) => {
+                maxPossibleScore += task.points || 10;
+                const isCorrect = checkTaskAnswer(task, index);
+                
+                if (isCorrect) {
+                    totalScore += task.points || 10;
+                    correctAnswers++;
+                }
+                
+                showTaskFeedback(task, index, isCorrect);
+            });
+            
+            const percentage = Math.round((totalScore / maxPossibleScore) * 100);
+            
+            // Показываем результаты с учетом количества вопросов
+            showFinalResults(percentage, totalScore, maxPossibleScore, correctAnswers, questionsCount);
+        }
+
+        function showTaskFeedback(task, taskIndex, isCorrect) {
+            const taskElement = document.querySelectorAll('.task-card')[taskIndex];
+            
+            // Удаляем предыдущую обратную связь
+            const existingFeedback = taskElement.querySelector('.feedback');
+            if (existingFeedback) {
+                existingFeedback.remove();
+            }
+            
+            // Добавляем новую обратную связь
+            const feedback = document.createElement('div');
+            feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.textContent = isCorrect ? '✓ Верно!' : '✗ Неверно. Попробуйте еще раз.';
+            
+            taskElement.appendChild(feedback);
+            
+            // Подсвечиваем правильные ответы для некоторых типов заданий
+            if (!isCorrect) {
+                highlightCorrectAnswers(task, taskIndex, taskElement);
+            }
+        }
+
+        function highlightCorrectAnswers(task, taskIndex, taskElement) {
+            switch(task.type) {
+                case 'single':
+                    taskElement.querySelectorAll('.option').forEach((option, index) => {
+                        if (index === task.correct) {
+                            option.classList.add('correct');
+                        } else if (userAnswers[taskIndex] && userAnswers[taskIndex].includes(index)) {
+                            option.classList.add('incorrect');
+                        }
+                    });
+                    break;
+                    
+                case 'multiple':
+                    taskElement.querySelectorAll('.option').forEach((option, index) => {
+                        if (task.correct.includes(index)) {
+                            option.classList.add('correct');
+                        } else if (userAnswers[taskIndex] && userAnswers[taskIndex].includes(index)) {
+                            option.classList.add('incorrect');
+                        }
+                    });
+                    break;
+                    
+                case 'matching-mobile':
+                    taskElement.querySelectorAll('.match-select').forEach((select, index) => {
+                        if (userAnswers[taskIndex] && userAnswers[taskIndex][index] !== task.correct[index]) {
+                            select.style.borderColor = 'var(--error)';
+                        }
+                    });
+                    break;
+                    
+                case 'true_false':
+                    // Уже обработано через классы selected
+                    break;
+                    
+                case 'ordering-mobile':
+                    // Сложно показать правильный порядок без перерисовки
+                    break;
+            }
+        }
+
+        function showFinalResults(percentage, score, maxScore, correctCount, totalCount) {
+            const grade = calculateGrade(percentage);
+            
+            document.getElementById('scoreValue').textContent = `${percentage}%`;
+            document.getElementById('scoreDetails').textContent =
+                `${correctCount}/${totalCount} заданий · ${score}/${maxScore} баллов`;
+            document.getElementById('gradeTitle').textContent = grade.title;
+            document.getElementById('gradeComment').textContent = grade.comment;
+            
+            // Визуальная обратная связь для кругового прогресса
+            document.querySelector('.score-circle').style.background = 
+                `conic-gradient(var(--primary) ${percentage}%, #e5e7eb ${percentage}%)`;
+            
+            // Показываем статистику по типам заданий
+            showTypeStatistics();
+        }
+
+        function calculateGrade(percentage) {
+            if (percentage >= 90) {
+                return {
+                    title: "Отлично!",
+                    comment: "Вы отлично усвоили материал по строевой подготовке."
+                };
+            } else if (percentage >= 75) {
+                return {
+                    title: "Хорошо",
+                    comment: "Вы хорошо разбираетесь в теме, но есть что повторить."
+                };
+            } else if (percentage >= 60) {
+                return {
+                    title: "Удовлетворительно",
+                    comment: "Вы усвоили основные понятия, но нужно повторить материал."
+                };
+            } else {
+                return {
+                    title: "Неудовлетворительно",
+                    comment: "Вам нужно внимательно изучить материал еще раз."
+                };
+            }
+        }
+
+        function showTypeStatistics() {
+            const typeStats = calculateTypeStatistics();
+            const statsElement = document.getElementById('typeStatistics');
+            
+            let statsHTML = '<div class="type-stats-title">Статистика по типам заданий:</div>';
+            Object.keys(typeStats).forEach(type => {
+                const stat = typeStats[type];
+                const percentage = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+                statsHTML += `
+                    <div class="type-stat">
+                        <span class="type-name">${getTypeName(type)}</span>
+                        <span class="type-percentage">${percentage}%</span>
+                        <div class="type-bar">
+                            <div class="type-bar-fill" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            statsElement.innerHTML = statsHTML;
+        }
+
+        function calculateTypeStatistics() {
+            const stats = {};
+            
+            currentTasks.forEach((task, index) => {
+                const type = task.type;
+                if (!stats[type]) {
+                    stats[type] = { total: 0, correct: 0 };
+                }
+                stats[type].total++;
+                
+                if (checkTaskAnswer(task, index)) {
+                    stats[type].correct++;
+                }
+            });
+            
+            return stats;
+        }
+
+        function getTypeName(type) {
+            const typeNames = {
+                'single': 'Одиночный выбор',
+                'multiple': 'Множественный выбор',
+                'input': 'Ввод ответа',
+                'matching-mobile': 'Сопоставление',
+                'true_false': 'Верно/Неверно',
+                'ordering-mobile': 'Упорядочивание'
+            };
+            
+            return typeNames[type] || type;
+        }
+
+        // Обработчики событий
+        document.getElementById('startTasks').addEventListener('click', () => {
+            showSection('tasks');
+        });
+
+        document.getElementById('backToTheory').addEventListener('click', () => {
+            showSection('theory');
+        });
+
+        document.getElementById('backToTheoryFromTasks').addEventListener('click', () => {
+            showSection('theory');
+        });
+
+        document.getElementById('checkAnswers').addEventListener('click', () => {
+            // Проверяем, все ли задания выполнены
+            const allAnswered = userAnswers.every(answer => 
+                answer !== null && answer !== undefined && 
+                (!Array.isArray(answer) || answer.length > 0) &&
+                (typeof answer !== 'string' || answer.trim() !== '')
+            );
+            
+            if (!allAnswered) {
+                alert('Пожалуйста, ответьте на все вопросы перед проверкой.');
+                return;
+            }
+            
+            showSection('results');
+        });
+
+        document.getElementById('restartLesson').addEventListener('click', () => {
+            // Сбрасываем ответы и генерируем новые задания
+            initializeLesson();
+        });
+
+        document.getElementById('reviewTheory').addEventListener('click', () => {
+            showSection('theory');
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', initializeLesson);
+    </script>
+</body>
+</html>
